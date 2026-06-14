@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lưu Trí Dũng | UET Digital Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ================= BẢNG MÀU DARK TECH BLUE ================= */
+        :root {
+            --bg-global: #0e2238;
+            --bg-card: #16304a;
+            --bg-tint: #112840;
+            --text-main: #cbd5e1;
+            --text-muted: #94a3b8;
+            --text-heading: #ffffff;
+            --accent-blue: #38bdf8;
+            --border-muted: #294563;
+            
+            /* Màu riêng cho Navbar nền trắng */
+            --bg-nav: #ffffff;
+            --text-nav: #1e293b;
+            --text-nav-hover: #0284c7;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-global);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
+        /* ================= NAVIGATION BAR ================= */
+        .navbar {
+            position: sticky; top: 0;
+            background: var(--bg-nav);
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000; padding: 12px 0;
+        }
+        .nav-container {
+            max-width: 1100px; margin: 0 auto; padding: 0 24px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 12px; }
+        .school-logo { height: 40px; width: auto; display: block; }
+        .nav-logo {
+            font-family: 'Playfair Display', serif; font-size: 1.4rem;
+            font-weight: 700; color: #0f172a; letter-spacing: 0.5px;
+        }
+        .nav-logo span { color: #0284c7; }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-nav); font-size: 0.95rem;
+            font-weight: 600; transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--text-nav-hover); }
+
+        /* ================= HERO HEADER ================= */
+        .main-header { text-align: center; padding: 80px 24px 50px; }
+        .main-title {
+            font-family: 'Playfair Display', serif; font-size: 2.5rem;
+            font-weight: 700; color: var(--text-heading); letter-spacing: 0.5px;
+            display: inline-block; position: relative; padding-bottom: 15px;
+            text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .main-title::after {
+            content: ''; position: absolute; bottom: 0; left: 50%;
+            transform: translateX(-50%); width: 80%; height: 3px;
+            background-color: var(--accent-blue); box-shadow: 0 0 10px var(--accent-blue);
+        }
+        .title-subtitle {
+            font-size: 1.05rem; color: var(--text-muted); margin-top: 25px;
+            font-weight: 400; letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif; font-size: 2rem;
+            color: var(--text-heading); text-align: center; margin-bottom: 45px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* ================= GIỚI THIỆU ================= */
+        .intro-block {
+            background: var(--bg-card); border-radius: 16px; padding: 45px;
+            margin-bottom: 60px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid var(--border-muted);
+            display: grid; grid-template-columns: 1fr 1.4fr; gap: 45px; align-items: flex-start;
+        }
+        .img-wrapper img {
+            width: 100%; height: auto; border-radius: 12px; object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3); border: 2px solid var(--border-muted);
+            display: block;
+        }
+        .intro-text h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.5rem;
+            color: var(--accent-blue); margin-bottom: 15px;
+        }
+        .intro-list { list-style: none; margin-bottom: 25px; }
+        .intro-list li {
+            position: relative; padding-left: 20px; margin-bottom: 12px;
+            font-size: 0.98rem; text-align: justify;
+        }
+        .intro-list li::before {
+            content: "■"; position: absolute; left: 0; color: var(--accent-blue);
+            font-size: 0.7rem; top: 4px;
+        }
+        .hobby-box {
+            background: var(--bg-global); border-left: 4px solid var(--accent-blue);
+            padding: 20px; border-radius: 0 8px 8px 0; box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+        }
+        .hobby-title { font-weight: 700; color: var(--text-heading); margin-bottom: 8px; }
+        .hobby-content { font-size: 0.95rem; text-align: justify; }
+
+        /* ================= SYLLABUS - DANH MỤC ================= */
+        .syllabus-block {
+            background: var(--bg-tint); border-radius: 16px; padding: 45px;
+            margin-bottom: 80px; border: 1px solid var(--border-muted);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; align-items: center;
+        }
+        .syllabus-banner {
+            width: 100%; height: auto; display: block; border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3); border: 1px solid var(--border-muted);
+        }
+        .syllabus-list { list-style: none; }
+        .syllabus-list li {
+            font-size: 1.05rem; padding: 14px 0; border-bottom: 1px dashed var(--border-muted);
+        }
+        .syllabus-list li:last-child { border-bottom: none; }
+        .syllabus-list em { color: var(--accent-blue); font-style: italic; }
+
+        /* ================= SẢN PHẨM SỐ ================= */
+        .project-card-wrapper {
+            background: var(--bg-card); border-radius: 16px; padding: 40px; margin-bottom: 50px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2); border: 1px solid var(--border-muted);
+            display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: stretch;
+            transition: all 0.3s ease;
+        }
+        .project-card-wrapper:hover { border-color: var(--accent-blue); box-shadow: 0 8px 30px rgba(56, 189, 248, 0.1); }
+        
+        .project-card-wrapper:nth-child(even) { grid-template-columns: 1.3fr 1fr; }
+        .project-card-wrapper:nth-child(even) .project-info { order: 1; }
+        .project-card-wrapper:nth-child(even) .project-media-col { order: 2; }
+        
+        .project-info { display: flex; flex-direction: column; justify-content: center; }
+        
+        /* Ảnh Vector tự tạo chất lượng cao */
+        .project-image-vector {
+            width: 100%; height: 180px; border-radius: 10px; display: block; margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .project-tag { font-size: 0.8rem; text-transform: uppercase; color: var(--accent-blue); font-weight: 700; margin-bottom: 8px; }
+        .project-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--text-heading); margin-bottom: 18px; line-height: 1.4; }
+        .rubric-label { font-weight: 600; color: var(--text-heading); display: flex; align-items: center; gap: 6px; margin-top: 10px;}
+        .rubric-label::before { content: ""; width: 4px; height: 12px; background: var(--accent-blue); }
+        .rubric-content { font-size: 0.95rem; padding-left: 12px; text-align: justify; margin-bottom: 10px; color: var(--text-muted); }
+        
+        /* Cột chứa PDF trực tiếp */
+        .project-media-col { display: flex; flex-direction: column; }
+        .pdf-viewer-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+        }
+        .pdf-viewer-label {
+            font-size: 0.85rem; color: var(--accent-blue); font-weight: 600; 
+            text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px;
+        }
+        .pdf-viewer-label::before { content: "📄"; font-size: 1rem; }
+
+        .pdf-direct-frame {
+            width: 100%; height: 100%; min-height: 460px; border: none; 
+            border-radius: 10px; background: #ffffff; 
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* ================= TỔNG KẾT ================= */
+        .reflection-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-top: 40px; }
+        .reflection-card {
+            background: var(--bg-card); border: 1px solid var(--border-muted); padding: 35px;
+            border-radius: 12px; transition: all 0.3s;
+        }
+        .reflection-card:hover { border-color: var(--accent-blue); transform: translateY(-5px); }
+        .ref-icon { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+        .reflection-card h4 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--text-heading); margin-bottom: 12px; }
+        .reflection-card p { font-size: 0.95rem; text-align: justify; }
+        .thank-you-note { grid-column: span 2; text-align: right; font-style: italic; color: var(--text-muted); margin-top: 20px; font-size: 0.95rem; }
+
+        footer { text-align: center; padding: 30px; margin-top: 60px; border-top: 1px solid var(--border-muted); font-size: 0.85rem; }
+
+        @media (max-width: 900px) {
+            .intro-block, .syllabus-block, .project-card-wrapper, .project-card-wrapper:nth-child(even) { grid-template-columns: 1fr; gap: 30px; }
+            .project-card-wrapper:nth-child(even) .project-media-col, .project-card-wrapper:nth-child(even) .project-info { order: initial; }
+            .reflection-grid { grid-template-columns: 1fr; }
+            .thank-you-note { grid-column: span 1; text-align: left; }
+            .nav-links { display: none; }
+            .pdf-direct-frame { height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <!-- ĐÃ SỬA THÀNH ĐUÔI .JPG Ở ĐÂY -->
+                <img class="school-logo" src="logo-uet.jpg" alt="Logo UET">
+                <div class="nav-logo">TriDung<span>.UET</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#intro">Giới thiệu</a></li>
+                <li><a href="#syllabus">Danh mục</a></li>
+                <li><a href="#projects">Sản phẩm số</a></li>
+                <li><a href="#reflection">Tổng kết</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <header class="main-header">
+            <h1 class="main-title">Digital Portfolio : Nhập môn Công nghệ số</h1>
+            <p class="title-subtitle">Học phần Kỹ năng và Tư duy số cơ bản • ĐH Công nghệ - ĐHQGHN</p>
+        </header>
+
+        <section id="intro" class="intro-block">
+            <div class="img-wrapper">
+                <img src="avatar.jpg" alt="Chân dung Lưu Trí Dũng">
+            </div>
+            <div class="intro-text">
+                <h3>Xin chào Quý Thầy/Cô và các bạn, mình là Lưu Trí Dũng.</h3>
+                <ul class="intro-list">
+                    <li>Mình hiện đang là sinh viên chuyên ngành <strong>Kỹ thuật Robot</strong> tại Trường Đại học Công nghệ - ĐHQGHN (VNU-UET). Ngay từ những ngày đầu bước chân vào giảng đường đại học, mình đã sớm định hình một niềm đam mê cháy bỏng dành cho lập trình hệ thống và nghệ thuật thiết kế cơ điện tử. Đối với mình, thế giới Robot không chỉ dừng lại ở những cỗ máy cơ học vô hồn, mà là sự giao thoa tuyệt vời giữa tư duy thuật toán mềm dẻo và sức mạnh chuyển động chính xác của phần cứng.</li>
+                    <li><strong>Tầm nhìn & Định hướng phát triển:</strong> Trong kỷ nguyên số hóa toàn cầu và sự bùng nổ của cuộc cách mạng công nghiệp 4.0, mục tiêu lớn nhất của mình là kiến tạo một bệ phóng tri thức vững chắc, nơi tư duy logic kỹ thuật cứng cáp phối hợp nhịp nhàng với các giải pháp công nghệ số linh hoạt. Mình luôn chủ động tối ưu hóa các phương pháp tự học, khai thác triệt để sức mạnh của các công cụ đám mây và từng bước làm chủ Trí tuệ nhân tạo (AI) như một trợ lý chiến lược, sẵn sàng ứng dụng vào các nghiên cứu chuyên ngành chuyên sâu sau này.</li>
+                    <li><strong>Sứ mệnh của Digital Portfolio:</strong> Không gian số này chính là một "cuốn nhật ký công nghệ" chân thực, nơi mình hệ thống hóa toàn bộ các kỹ năng, sản phẩm thực nghiệm và những cột mốc tư duy đã gặt hái được xuyên suốt học phần. Đây không chỉ là nơi lưu trữ sản phẩm đơn thuần, mà còn là minh chứng cho tinh thần chủ động thích ứng, học hỏi và năng lực đổi mới sáng tạo trong môi trường học thuật số đầy biến động.</li>
+                </ul>
+                <div class="hobby-box">
+                    <div class="hobby-title">⚡ Sở thích & Đam mê cá nhân</div>
+                    <div class="hobby-content">Bên cạnh những giờ phút miệt mài bên dòng code và mạch điện, mình là một người tràn đầy năng lượng với niềm yêu thích vận động, đặc biệt là bóng đá và thể thao điện tử (Esports) – hai bộ môn đã rèn luyện cho mình tinh thần đồng đội và tư duy chiến lược nhanh nhạy. Niềm đam mê lớn nhất của mình vẫn là nghiên cứu, lắp ráp và chế tạo Robot. Vào dịp cuối tuần, mình luôn trân trọng khoảng thời gian kết nối, chia sẻ niềm vui và năng lượng tích cực cùng bạn bè để cân bằng cuộc sống.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="syllabus" class="syllabus-block">
+            <svg class="syllabus-banner" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="250" rx="12" fill="#112840"/>
+                <circle cx="200" cy="125" r="80" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
+                <circle cx="200" cy="125" r="50" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/>
+                <circle cx="200" cy="125" r="15" fill="#38bdf8" opacity="0.2"/>
+                <path d="M120 70 L280 180 M280 70 L120 180" stroke="#294563" stroke-width="1"/>
+                <circle cx="120" cy="70" r="6" fill="#38bdf8"/>
+                <circle cx="280" cy="180" r="6" fill="#0284c7"/>
+                <circle cx="280" cy="70" r="6" fill="#0284c7"/>
+                <circle cx="120" cy="180" r="6" fill="#38bdf8"/>
+                <text x="200" y="130" font-family="'Open Sans',sans-serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">UET TECH DATA</text>
+            </svg>
+            <div>
+                <h2 class="section-title" style="text-align: left; margin-bottom: 25px; font-size: 1.8rem;">Danh mục sản phẩm số</h2>
+                <ul class="syllabus-list">
+                    <li>1 : Máy tính và các thiết bị ngoại vi ( <em>Quản lý tệp và thư mục</em> ) .</li>
+                    <li>2 : Khai thác dữ liệu và thông tin ( <em>Tìm kiếm và đánh giá thông tin</em> ) .</li>
+                    <li>3 : Tổng quan về trí tuệ nhân tạo ( <em>Viết Prompt hiệu quả</em> ) .</li>
+                    <li>4 : Giao tiếp và hợp tác trong môi trường số ( <em>Hợp tác trực tuyến</em> ) .</li>
+                    <li>5 : Sáng tạo nội dung số ( <em>Sáng tạo nội dung với AI</em> ) .</li>
+                    <li>6 : An toàn và liêm chính học thuật trong môi trường số ( <em>Sử dụng AI có trách nhiệm</em> ) .</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Các bài tập dự án cá nhân</h2>
+
+            <div class="project-card-wrapper">
+                <div class="project-info">
+                    <svg class="project-image-vector" viewBox="0 0 350 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="350" height="180" fill="#0e2238"/>
+                        <path d="M40 50 h50 l15 20 h100 v80 h-165 z" fill="#16304a" stroke="#38bdf8" stroke-width="2"/>
+                        <rect x="70" y="80" width="100" height="40" rx="4" fill="#112840" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+                        <line x1="80" y1="95" x2="140" y2="95" stroke="#38bdf8" stroke-width="2"/>
+                        <line x1="80" y1="105" x2="120" y2="105" stroke="#94a3b8" stroke-width="2"/>
+                        <text x="240" y="105" font-family="sans-serif" font-size="12" fill="#cbd5e1">FILE SYSTEM</text>
+                    </svg>
+                    <div class="project-tag">Bài tập 1</div>
+                    <h3 class="project-title">Máy tính và thiết bị ngoại vi <br><span style="font-size: 1.1rem; color: var(--accent-blue); font-weight: normal;">(Thao tác cơ bản với tệp tin và thư mục)</span></h3>
+                    <div class="rubric-label">Mục tiêu bài tập</div>
+                    <div class="rubric-content">Xây dựng không gian lưu trữ số khoa học, nâng cao kỹ năng tổ chức và tối ưu cấu trúc máy tính cá nhân.</div>
+                    <div class="rubric-label">Tóm tắt quá trình thực hiện</div>
+                    <div class="rubric-content">Trình bày cấu trúc thư mục tối ưu và quy tắc đặt tên tệp đã thiết lập, kèm ảnh chụp minh họa không gian lưu trữ thực tế.</div>
+                </div>
+                <div class="project-media-col">
+                    <div class="pdf-viewer-header">
+                        <div class="pdf-viewer-label">Bản hiển thị nội dung</div>
+                    </div>
+                    <iframe class="pdf-direct-frame" src="baitap1.pdf" title="Nội dung bài tập 1" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="project-card-wrapper">
+                <div class="project-info">
+                    <svg class="project-image-vector" viewBox="0 0 350 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="350" height="180" fill="#0e2238"/>
+                        <circle cx="150" cy="85" r="35" stroke="#38bdf8" stroke-width="3"/>
+                        <line x1="175" y1="110" x2="220" y2="155" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="60" y1="40" x2="290" y2="40" stroke="#294563" stroke-width="1"/>
+                        <line x1="60" y1="145" x2="290" y2="145" stroke="#294563" stroke-width="1"/>
+                        <text x="150" y="90" font-family="sans-serif" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">DATA</text>
+                    </svg>
+                    <div class="project-tag">Bài tập 2</div>
+                    <h3 class="project-title">Khai thác dữ liệu & thông tin <br><span style="font-size: 1.1rem; color: var(--accent-blue); font-weight: normal;">(Tìm kiếm và đánh giá thông tin học thuật)</span></h3>
+                    <div class="rubric-label">Mục tiêu bài tập</div>
+                    <div class="rubric-content">Thành thạo kỹ năng sàng lọc, định vị và khai thác chính xác nguồn tài nguyên học thuật số uy tín.</div>
+                    <div class="rubric-label">Tóm tắt quá trình thực hiện</div>
+                    <div class="rubric-content">Trình bày kết quả tìm kiếm học thuật bằng các toán tử nâng cao và xây dựng bảng ma trận đánh giá mức độ tin cậy.</div>
+                </div>
+                <div class="project-media-col">
+                    <div class="pdf-viewer-header">
+                        <div class="pdf-viewer-label">Bản hiển thị nội dung</div>
+                    </div>
+                    <iframe class="pdf-direct-frame" src="baitap2.pdf" title="Nội dung bài tập 2" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="project-card-wrapper">
+                <div class="project-info">
+                    <svg class="project-image-vector" viewBox="0 0 350 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="350" height="180" fill="#0e2238"/>
+                        <rect x="50" y="45" width="250" height="90" rx="8" fill="#16304a" stroke="#38bdf8" stroke-width="1.5"/>
+                        <text x="70" y="75" font-family="monospace" font-size="12" fill="#38bdf8">&gt; Act as a Robot Engineer...</text>
+                        <text x="70" y="100" font-family="monospace" font-size="12" fill="#94a3b8">&gt; Optimize the system rule</text>
+                        <circle cx="270" cy="110" r="12" fill="#0284c7"/>
+                        <path d="M266 110 L269 113 L275 107" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="project-tag">Bài tập 3</div>
+                    <h3 class="project-title">Tổng quan Trí tuệ nhân tạo <br><span style="font-size: 1.1rem; color: var(--accent-blue); font-weight: normal;">(Viết Prompt hiệu quả cho học tập)</span></h3>
+                    <div class="rubric-label">Mục tiêu bài tập</div>
+                    <div class="rubric-content">Làm chủ kỹ nghệ ra lệnh và tương tác hiệu quả với AI, biến mô hình ngôn ngữ lớn thành trợ lý nghiên cứu đắc lực.</div>
+                    <div class="rubric-label">Tóm tắt quá trình thực hiện</div>
+                    <div class="rubric-content">Trình bày sự so sánh chi tiết giữa Prompt ban đầu và Prompt cải tiến có cấu trúc, kèm kết quả đầu ra trực quan.</div>
+                </div>
+                <div class="project-media-col">
+                    <div class="pdf-viewer-header">
+                        <div class="pdf-viewer-label">Bản hiển thị nội dung</div>
+                    </div>
+                    <iframe class="pdf-direct-frame" src="baitap3.pdf" title="Nội dung bài tập 3" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="project-card-wrapper">
+                <div class="project-info">
+                    <svg class="project-image-vector" viewBox="0 0 350 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="350" height="180" fill="#0e2238"/>
+                        <circle cx="100" cy="90" r="20" fill="#16304a" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="250" cy="90" r="20" fill="#16304a" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="175" cy="50" r="20" fill="#16304a" stroke="#0284c7" stroke-width="2"/>
+                        <path d="M115 80 L160 60 M190 60 L235 80 M120 90 L230 90" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <text x="175" y="130" font-family="sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">ONLINE WORKSPACE</text>
+                    </svg>
+                    <div class="project-tag">Bài tập 4</div>
+                    <h3 class="project-title">Hợp tác trong môi trường số <br><span style="font-size: 1.1rem; color: var(--accent-blue); font-weight: normal;">(Sử dụng công cụ cho dự án nhóm)</span></h3>
+                    <div class="rubric-label">Mục tiêu bài tập</div>
+                    <div class="rubric-content">Phát triển năng lực phối hợp làm việc từ xa, đồng bộ hóa dữ liệu nhóm và quản trị luồng công việc mượt mà.</div>
+                    <div class="rubric-label">Tóm tắt quá trình thực hiện</div>
+                    <div class="rubric-content">Trình bày minh chứng rõ ràng về việc sử dụng công cụ quản lý dự án đám mây và phương thức kết nối.</div>
+                </div>
+                <div class="project-media-col">
+                    <div class="pdf-viewer-header">
+                        <div class="pdf-viewer-label">Bản hiển thị nội dung</div>
+                    </div>
+                    <iframe class="pdf-direct-frame" src="baitap4.pdf" title="Nội dung bài tập 4" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="project-card-wrapper">
+                <div class="project-info">
+                    <svg class="project-image-vector" viewBox="0 0 350 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="350" height="180" fill="#0e2238"/>
+                        <path d="M60 50 h120 l30 30 v60 h-150 z" fill="#112840" stroke="#0284c7" stroke-width="2"/>
+                        <circle cx="250" cy="110" r="30" fill="#38bdf8" opacity="0.3"/>
+                        <polygon points="230,120 250,80 270,120" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <line x1="80" y1="80" x2="140" y2="80" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="80" y1="100" x2="160" y2="100" stroke="#94a3b8" stroke-width="2"/>
+                        <text x="250" y="160" font-family="sans-serif" font-size="11" fill="#38bdf8" text-anchor="middle">CREATIVE AI</text>
+                    </svg>
+                    <div class="project-tag">Bài tập 5</div>
+                    <h3 class="project-title">Sáng tạo nội dung số <br><span style="font-size: 1.1rem; color: var(--accent-blue); font-weight: normal;">(Sử dụng AI hỗ trợ sáng tạo)</span></h3>
+                    <div class="rubric-label">Mục tiêu bài tập</div>
+                    <div class="rubric-content">Ứng dụng tư duy hình ảnh để chuyển đổi kiến thức thô thành sản phẩm truyền thông trực quan.</div>
+                    <div class="rubric-label">Tóm tắt quá trình thực hiện</div>
+                    <div class="rubric-content">Trình bày sản phẩm nội dung số hoàn thiện (hình ảnh Infographic, video) được hỗ trợ thiết kế bởi AI.</div>
+                </div>
+                <div class="project-media-col">
+                    <div class="pdf-viewer-header">
+                        <div class="pdf-viewer-label">Bản hiển thị nội dung</div>
+                    </div>
+                    <iframe class="pdf-direct-frame" src="baitap5.pdf" title="Nội dung bài tập 5" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="project-card-wrapper">
+                <div class="project-info">
+                    <svg class="project-image-vector" viewBox="0 0 350 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="350" height="180" fill="#0e2238"/>
+                        <path d="M175 40 L250 65 V110 C250 145 175 165 175 165 C175 165 100 145 100 110 V65 Z" fill="#16304a" stroke="#38bdf8" stroke-width="2.5"/>
+                        <path d="M155 100 L170 115 L200 85" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="175" y="25" font-family="sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle" letter-spacing="1">ACADEMIC INTEGRITY</text>
+                    </svg>
+                    <div class="project-tag">Bài tập 6</div>
+                    <h3 class="project-title">An toàn & Liêm chính học thuật <br><span style="font-size: 1.1rem; color: var(--accent-blue); font-weight: normal;">(Sử dụng AI có trách nhiệm)</span></h3>
+                    <div class="rubric-label">Mục tiêu bài tập</div>
+                    <div class="rubric-content">Xây dựng phong cách làm việc liêm chính học thuật, bảo vệ an toàn thông tin cá nhân trên không gian mạng.</div>
+                    <div class="rubric-label">Tóm tắt quá trình thực hiện</div>
+                    <div class="rubric-content">Trình bày bộ nguyên tắc cá nhân vững chắc về việc sử dụng AI dựa trên các nền tảng nghiên cứu thực tế.</div>
+                </div>
+                <div class="project-media-col">
+                    <div class="pdf-viewer-header">
+                        <div class="pdf-viewer-label">Bản hiển thị nội dung</div>
+                    </div>
+                    <iframe class="pdf-direct-frame" src="baitap6.pdf" title="Nội dung bài tập 6" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section id="reflection">
+            <h2 class="section-title">Tổng kết & Suy ngẫm hành trình</h2>
+            <div class="reflection-grid">
+                <div class="reflection-card">
+                    <span class="ref-icon">🌌</span>
+                    <h4>Trải nghiệm & Cảm nhận</h4>
+                    <p>Nhìn lại chặng đường đã qua, hành trình xây dựng Digital Portfolio là một trải nghiệm vô cùng quý giá, giúp mình bước ra khỏi vùng an toàn của lý thuyết để chạm tay vào thực tế. Việc tự tay thiết kế và hoàn thiện từng góc nhỏ của không gian này mang lại cho mình một niềm tự hào sâu sắc, đồng thời giúp mình nhìn nhận rõ ràng sự chuyển biến trong tư duy và sự tiến bộ vững chắc qua từng tuần học.</p>
+                </div>
+                <div class="reflection-card">
+                    <span class="ref-icon">⚡</span>
+                    <h4>Kiến thức & Kỹ năng cốt lõi</h4>
+                    <p>Học phần này đã trang bị cho mình một bệ phóng vững chắc về hệ thống kỹ năng số thiết yếu của thế kỷ 21. Từ việc quản lý tệp tin khoa học, tối ưu hóa hệ thống, đến kỹ năng săn tìm và thẩm định tài nguyên học thuật chất lượng cao phục vụ chuyên ngành Robot. Đặc biệt nhất, việc làm chủ tư duy tương tác với AI tạo sinh (Prompt Engineering) đã mở ra cho mình một lăng kính mới để khai phá tri thức một cách thông minh và đầy trách nhiệm.</p>
+                </div>
+                <div class="reflection-card">
+                    <span class="ref-icon">💡</span>
+                    <h4>Điểm tâm đắc nhất</h4>
+                    <p>Điều khiến mình cảm thấy mãn nguyện và tự hào nhất chính là việc hiện thực hóa thành công giải pháp nhúng và tương tác trực tiếp với các tệp bài tập PDF ngay trên giao diện web. Giải pháp kỹ thuật này cùng việc sắp xếp bố cục thông tin một cách khoa học, trực quan không chỉ tối ưu hóa trải nghiệm của người xem khi ghé thăm portfolio, mà còn phản ánh đúng tinh thần chỉn chu, đặt tính logic lên hàng đầu của một kỹ sư tương lai.</p>
+                </div>
+                <div class="reflection-card">
+                    <span class="ref-icon">🚀</span>
+                    <h4>Thách thức đã vượt qua</h4>
+                    <p>Để chạm tay vào thành quả hôm nay, mình đã phải đối mặt với không ít rào cản, từ những lỗi cú pháp CSS phức tạp khi tùy biến giao diện Tech Blue cho đến tư duy tổ chức kiến trúc trang web sao cho mượt mà trên mọi thiết bị. Vượt qua những khó khăn đó, mình không chỉ tích lũy được những kinh nghiệm front-end quý báu, mà quan trọng hơn là rèn luyện được tính kiên trì, năng lực giải quyết vấn đề độc lập để sẵn sàng đón nhận những thách thức công nghệ lớn hơn.</p>
+                </div>
+                <div class="thank-you-note">
+                    Em xin gửi lời cảm ơn chân thành đến Thầy/Cô đã tận tâm định hướng, truyền cảm hứng và mở ra những góc nhìn công nghệ số đầy bổ ích trong suốt học phần này!
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Designed by <strong>Luu Tri Dung</strong> — Ngành Kỹ thuật Robot • VNU-UET. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
